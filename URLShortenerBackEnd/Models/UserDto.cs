@@ -5,11 +5,11 @@
         public required string Login { get; set; }
         public required string Password { get; set; }
 
-        public static User DtoToUser(UserDto dto, bool isAdmin = false) {
+        public static User DtoToUser(UserDto dto) {
             return new User() {
                 Login = dto.Login,
                 PasswordHash = HashPassword(dto.Password),
-                Admin = isAdmin
+                Admin = false
             };
         }
 

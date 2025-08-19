@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Authentication.OAuth;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -16,7 +14,7 @@ namespace URLShortenerBackEnd.Controllers
             _ctx = ctx;
         }
         [HttpHead]
-        public ActionResult HHead() {
+        public ActionResult Head() {
             return Ok();
         }
         [HttpPost("create")]
@@ -34,7 +32,7 @@ namespace URLShortenerBackEnd.Controllers
         [HttpPost("login")]
         public ActionResult LoginUser(UserDto _user) {
             User? u = _ctx.Users.FirstOrDefault(user => user.Login == _user.Login);
-
+            Console.WriteLine(_user.Login);
             if (u is null) return Unauthorized("Invalid Login");
 
             if (!UserDto.VerifyPassword(_user.Password, u.PasswordHash)) return Unauthorized("Invalid pawssword");
