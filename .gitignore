@@ -1,0 +1,54 @@
+# === .NET / C# ===
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.vsidx
+
+# Visual Studio Code / Rider
+.vscode/
+.idea/
+
+# Logs
+*.log
+.vs/
+
+# === Entity Framework Migrations snapshot files (опционально) ===
+Migrations/ # если не хочешь коммитить миграции
+# !Migrations/ # убери коммент, если миграции нужно хранить
+
+# === ASP.NET Secret Manager ===
+secrets.json
+
+# === React / Node.js ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+.pnpm-debug.log
+
+# Build output
+build/
+dist/
+wwwroot/react-app/ # сюда обычно копируется билд фронта
+
+# === System ===
+.DS_Store
+Thumbs.db
+
+# === Test results ===
+TestResult*/
+*.coverage
+*.coveragexml
+*.testsettings
+*.vspscc
+
+# === Publish artifacts ===
+*.Publish.xml
+publish/
+
