@@ -5,6 +5,7 @@
 }
   <head>
         <title>@ViewData["Title"]</title>
+        <link rel="stylesheet" href="./css/style.css" />
     </head>
 <h2>About URL Shortener</h2>
 
@@ -12,10 +13,10 @@
 
 @if (Model.IsAdmin)
 {
-    <form method="post">
+    <form id = "form" method="post">
         <textarea asp-for="EditDescription" name="EditDescription" rows="5" cols="60"></textarea>
         <br/>
-        <button type="submit">Save</button>
+        <button id="button_submit" type="submit">Save</button>
         @Html.AntiForgeryToken()
     </form>
 }

@@ -38,7 +38,7 @@ namespace URLShortenerBackEnd.Controllers
             shortUrl.Url = UrlEncoder.GenerateShortUrlBase62(shortUrl.Id);   // Setting new Encoded url
             _ctx.SaveChanges();
 
-            return Created(nameof(CreateShortUrl), new { id = shortUrl.Id });
+            return CreatedAtAction(nameof(CreateShortUrl), new { id = shortUrl.Id}, shortUrl);
         }
         [HttpDelete("{_id}")]
         [Authorize]

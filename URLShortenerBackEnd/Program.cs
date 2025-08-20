@@ -35,14 +35,24 @@ builder.Services.AddAuthentication(options => {
             }
         };
     });
+builder.Services.AddCors(options => {
+    options.AddPolicy("AllowFrontend",
+        policy => {
+            policy.WithOrigins("http://localhost:5173") 
+                  .AllowAnyHeader()
+                  .AllowAnyMethod();
+        });
+});
 var app = builder.Build();
 
 
 app.UseHttpsRedirection();
-
+app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.UseCors("AllowFrontend");
+
 app.MapControllers();
-app.MapRazorPages();    // для Razor Pages
+app.MapRazorPages();    
 app.Run();
