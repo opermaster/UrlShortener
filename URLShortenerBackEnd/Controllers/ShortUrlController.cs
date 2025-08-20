@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System;
 using System.Security.Claims;
+using System.Text;
 using URLShortenerBackEnd.Models;
 namespace URLShortenerBackEnd.Controllers
 {
@@ -25,21 +27,27 @@ namespace URLShortenerBackEnd.Controllers
             var userid = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
             ShortUrl shortUrl = new ShortUrl() {
                 OriginalUrl = _url.OriginalUrl,
-                Url = GenerateShortUrl(_url.OriginalUrl),
+                Url = "Temp value",                         //Setting here temp value and change it after getting id
                 CreatedDate = DateTime.UtcNow,
                 UserId  = userid,
             };
 
             _ctx.ShortUrls.Add(shortUrl);
             _ctx.SaveChanges();
+
+            shortUrl.Url = UrlEncoder.GenerateShortUrlBase62(shortUrl.Id);   // Setting new Encoded url
+            _ctx.SaveChanges();
+
             return Created(nameof(CreateShortUrl), new { id = shortUrl.Id });
         }
-        [HttpDelete("{id}")]
+        [HttpDelete("{_id}")]
         [Authorize]
         public ActionResult DeleteShortUrl(int _id) {
             ShortUrl? sUrl = _ctx.ShortUrls.FirstOrDefault(item => item.Id == _id);
+
             var userid = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
             var userrole = User.FindFirst(ClaimTypes.Role)!.Value;
+
             if (sUrl is not null) {
                 if (sUrl.UserId == userid || userrole == "Admin") {
                     _ctx.ShortUrls.Remove(sUrl);
@@ -50,7 +58,7 @@ namespace URLShortenerBackEnd.Controllers
 
             } else return NotFound("Can`t find Short Url with this id");
         }
-        [HttpGet("get_infos/{id}")]
+        [HttpGet("get_info/{id}")]
         [Authorize]
         public ActionResult<ShortUrl> GetShortUrl(int id) {
             ShortUrl? url = _ctx.ShortUrls
@@ -60,9 +68,6 @@ namespace URLShortenerBackEnd.Controllers
             if (url == null) return NotFound();
 
             return Ok(url);
-        }
-        private string GenerateShortUrl(string _url) {
-            return _url += "/short";                   // TODO: Implement proper short function
         }
     }
 }

@@ -1,0 +1,21 @@
+﻿@page
+@model URLShortenerBackEnd.Pages.About.AboutModel
+@{
+    ViewData["Title"] = "About URL Shortener";
+}
+  <head>
+        <title>@ViewData["Title"]</title>
+    </head>
+<h2>About URL Shortener</h2>
+
+<p>@Model.DisplayDescription</p>
+
+@if (Model.IsAdmin)
+{
+    <form method="post">
+        <textarea asp-for="EditDescription" name="EditDescription" rows="5" cols="60"></textarea>
+        <br/>
+        <button type="submit">Save</button>
+        @Html.AntiForgeryToken()
+    </form>
+}
